@@ -1,0 +1,79 @@
+/*
+ * Zmiany względem oryginału (wymarzone-przedszkole.v-stage.pl): PRZYCISKI
+ *
+ * Oryginał: border-radius 9px, padding 7.2px 18px (0.4em 1em), wysokość ok. 43 px.
+ * Teraz:
+ *  - pełne zaokrąglenie (kształt pigułki): promień = połowa wysokości przycisku,
+ *    więc przycisk jednoliniowy ma idealnie okrągłe boki,
+ *  - większy odstęp góra/dół: przyciski w treści mają 52 px wysokości na desktopie
+ *    (typowy standard to 48–56 px), przycisk w nagłówku 48 px, na telefonie 48 px,
+ *  - szerszy padding boczny, żeby pigułka nie wyglądała na ściśniętą,
+ *  - tekst przesunięty o 1 px w dół (padding góra = dół + 2 px): font Nunito ma w linii
+ *    więcej miejsca pod linią bazową niż nad wielkimi literami, więc przy równych paddingach
+ *    napis wygląda na podniesiony.
+ *
+ * Dlaczego promień = wysokość / 2, a nie 999px: gdy na telefonie tekst zawinie się
+ * do 2–3 linii, 999px robi z przycisku wielką kapsułę i (przez overflow:hidden w Kadence)
+ * ucina rogi tekstu. Przy promieniu = wysokość / 2 jednoliniowy przycisk wygląda identycznie,
+ * a zawinięty jest zaokrąglonym prostokątem.
+ *
+ * min-height wyrównuje wysokość przycisków wypełnionych i obrysowanych (te drugie mają ramkę).
+ * !important jest potrzebne, bo Kadence generuje style inline dla każdego bloku przycisku.
+ */
+
+:root {
+	--btn-height: 52px;
+	--btn-pad-top: 11px;
+	--btn-pad-bottom: 9px;
+	--btn-pad-x: 28px;
+
+	--btn-header-height: 48px;
+	--btn-header-pad-top: 9px;
+	--btn-header-pad-bottom: 7px;
+	--btn-header-pad-x: 24px;
+}
+
+/* Przyciski w treści strony: bloki Kadence, przycisk formularza, "Sprawdź ofertę" w kartach */
+.kb-button,
+.kt-blocks-info-box-learnmore,
+.wp-block-button__link,
+.wp-element-button {
+	border-radius: calc(var(--btn-height) / 2) !important;
+	min-height: var(--btn-height) !important;
+	padding: var(--btn-pad-top) var(--btn-pad-x) var(--btn-pad-bottom) !important;
+	box-sizing: border-box;
+	align-items: center;
+	justify-content: center;
+}
+
+.kb-button,
+.wp-block-button__link,
+.wp-element-button {
+	display: inline-flex;
+}
+
+.kt-blocks-info-box-learnmore {
+	display: flex !important;
+}
+
+/* Przycisk w nagłówku ("Skontaktuj się z nami") i jego wersja w menu mobilnym */
+.header-button,
+.mobile-header-button {
+	border-radius: calc(var(--btn-header-height) / 2) !important;
+	min-height: var(--btn-header-height) !important;
+	padding: var(--btn-header-pad-top) var(--btn-header-pad-x) var(--btn-header-pad-bottom) !important;
+	box-sizing: border-box;
+	display: inline-flex !important;
+	align-items: center;
+	justify-content: center;
+}
+
+/* Telefon: trochę niżej, ale nadal wygodny cel dotyku (min. 44–48 px) */
+@media (max-width: 767px) {
+	:root {
+		--btn-height: 48px;
+		--btn-pad-top: 10px;
+		--btn-pad-bottom: 8px;
+		--btn-pad-x: 24px;
+	}
+}
